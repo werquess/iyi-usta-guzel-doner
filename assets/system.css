@@ -1,5 +1,5 @@
 /*
-  taste-skill system.css - the one system for the page. Link it first, then assets/ui/cards.css (the
+  system.css - the one system for the page. Link it first, then assets/ui/cards.css (the
   feature card, its panel and the fragment placements), then set the palette (--p-*), the fonts and
   the radius set on :root in the page (node scripts/start.mjs prints that block).
   Do not add a second grid, spacing scale, type scale, radius scale, button or card style.
@@ -94,7 +94,7 @@ html[data-radius="sharp"] { --r-sm: 4px; --r-md: 6px;  --r-lg: 8px;  --r-btn: 4p
 html[data-radius="soft"]  { --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --r-btn: 8px; }
 html[data-radius="round"] { --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-btn: 999px; }
 /* the four lit grounds (references/cards.md); sand is the default above. painting goes with
-   painterly-landscape (x.ai's daylight sky over olive hills) */
+   painterly-landscape */
 html[data-ground="sky"]      { --ground-bg: #c6d3df; --ground-surface: #d6e0e9; --ground-ink: #25303a; --ground-muted: #4d5964; --ground-accent: #3f6a92; }
 html[data-ground="sage"]     { --ground-bg: #cdd6c6; --ground-surface: #dce3d6; --ground-ink: #262d24; --ground-muted: #535b51; --ground-accent: #6c8e63; }
 html[data-ground="painting"] { --ground-bg: #79a8d6; --ground-surface: #a6c4e2; --ground-ink: #16212c; --ground-muted: #273949; --ground-accent: #9c9b3c; }
@@ -419,8 +419,8 @@ main > :is(.hero, .section--hero) {
 /* ---------------------------------------------------------------- buttons (one pair, a dealt look)
    One pair a page, .btn--primary and .btn--secondary, in the look dealt with the page (sections.md)
    and set once on <html data-buttons>; the markup never changes:
-     solid  filled primary, outlined secondary, the radius scale (Figma; the default)
-     pill   pills, a chevron after the primary's label, a tinted secondary (x.ai)
+     solid  filled primary, outlined secondary, the radius scale (the default)
+     pill   pills, a chevron after the primary's label, a tinted secondary
      tonal  the radius scale, a tinted secondary with no outline (Linear, Vercel)
      arrow  an arrow after the primary's label; the secondary is a text link with an arrow (Stripe)
      block  near-square corners, 48px tall; the secondary is an underlined text link (shops, hotels) */
@@ -501,7 +501,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
    card text, this for a plain card's lines */
 .card > p { color: var(--ink); font-size: var(--t-body); max-width: 52ch; }
 /* at most two boxes one inside the other (sections.md): a card whose panel holds UI drops its own
-   box, so its title and lines sit on the page ground over the panel (Figma's tiles), or runs the
+   box, so its title and lines sit on the page ground over the panel, or runs the
    panel flush to its sides and bottom (cards.css .panel--flush) */
 .card.card--open { --c-pad: 0px; background: none; border: 0; box-shadow: none; padding: 0; overflow: visible; }
 .card.card--open > .panel { margin: var(--s-5) 0 0; border-radius: var(--r-lg); }
@@ -572,7 +572,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .frame--lit { --ratio: 50%; }
 @media (max-width: 639px) { .frame--lit { --ratio: 150%; } .frame--lit > .frame__text { align-self: flex-start; } }
 @media (max-width: 639px) { .frame--split { --ratio: 100%; } }
-/* A hero, wide or split frame (x.ai's hero window): --w on the rising fragment's slot (its true width)
+/* A hero, wide or split frame: --w on the rising fragment's slot (its true width)
    centres it while it fits; anchored 24px in and cut by the right edge once the frame is narrower.
    --pair on the .stage (the main fragment's width plus the part of the second that sticks out)
    centres the pair; below 1024 the main one alone. In a card's panel cards.css places it (.at-corner,
@@ -786,12 +786,11 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
    hover panel on a desktop and the full-screen sheet on a phone are shared, so only the bar's order
    and its panel's contents differ.
    (default) nav-mega: the logo, the words 64px right of it, the actions at the right line; the panel
-              holds two or three link columns and one picture card (Figma)
+              holds two or three link columns and one picture card
    nav-cards: the same bar; its panel holds three or four picture cards (a.menu-card, span-4 or span-3)
    .nav--centre: the words in the middle of the bar (Linear, Vercel)
    .nav--split: the words left, the name in the middle, the actions right (shops, hotels, restaurants)
-   .nav--tone: the bar on the page's inverse ground, a band of colour over a light page (x.ai's black
-              bar); the panel under it stays on the page ground */
+   .nav--tone: the bar on the page's inverse ground, a band of colour over a light page; the panel under it stays on the page ground */
 @media (min-width: 1024px) {
   .nav--split .nav__bar, .nav--centre .nav__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .nav--split .nav__logo { grid-column: 2; grid-row: 1; font-size: 26px; }
@@ -907,7 +906,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .footer__legal .socials a { width: 32px; height: 32px; }
 
 /* footer types (dealt, sections.md).
-   .footer--dark (Figma, x.ai): a dark ground (with .ground-inverse), the name set large top left, the
+   .footer--dark: a dark ground (with .ground-inverse), the name set large top left, the
    link columns on the right. On a dark page it stays dark: a step darker than the page, a hairline
    on top (system.js sets <html data-tone="dark">), never a light slab under a dark page. */
 .footer--dark { border-top: 0; padding-block: var(--section-band) var(--s-6); }   /* a change of ground: the gap a band gets */
@@ -1000,7 +999,7 @@ html[data-tone="dark"] .footer--dark {
    looks (dealt, sections.md):
      .close--photo  the h2 and the button on one head row, then the client's photograph across the
                     .wrap down to the links (never the hero's photograph)
-     .close--type   the h2 and a line, then the big button across the .wrap (Figma's close)
+     .close--type   the h2 and a line, then the big button across the .wrap
      .close--word   the name set across the .wrap in the display face under the h2 and the button
    A phone stacks it in one screen; add .g2m when the links need a screen of their own. */
 footer.closing { border-top: 0; }
@@ -1057,7 +1056,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .cta-type { display: grid; justify-items: start; gap: var(--s-6); text-align: left; }
 .cta-type h2 { max-width: 22ch; }
 /* the primary button at its one large size, once a page: 640px wide and centred; .btn--wide runs it
-   across the container (Figma's close), on a software page only (system.md) */
+   across the container, on a software page only (system.md) */
 .btn--xl { width: min(100%, 640px); height: clamp(64px, 1.4vw + 48px, 72px); font: var(--display-weight) clamp(20px, 0.6vw + 16px, 26px)/1 var(--font-display); letter-spacing: var(--display-tracking); }
 .btn--xl.btn--wide { width: 100%; height: clamp(64px, 3vw + 40px, 88px); font-size: clamp(22px, 0.95vw + 18px, 32px); justify-content: space-between; padding-inline: var(--s-7); }
 html[data-buttons] .btn--xl::after { width: 0.6em; height: 0.6em; }

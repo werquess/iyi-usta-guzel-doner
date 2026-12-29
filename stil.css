@@ -234,7 +234,7 @@ main > .oyun > .wrap { z-index: 1; }
 
 /* ---------------------------------------------------------------- küçük dizüstü ve tablet */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .kapi .hero__text { width: 400px; }
+  .kapi .hero__text { width: calc((100% + var(--gutter)) * 5 / 12 - var(--gutter) * 2); }
   .kapi .hero__lead { font-size: 18px; }
   .oyun__soz .balon__soz { font-size: 19px; }
   .istek .mo-wh__text { font-size: 42px; }
@@ -251,7 +251,7 @@ main > .oyun > .wrap { z-index: 1; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .kapi .hero__text { width: min(100%, 560px); }
-  .kapi__logo { width: 440px; }
+  .kapi__logo { width: 360px; }
   .tabela { font-size: 36px; margin-left: 30px; }
   .tabela::before { --lamba: 78px; }
   .oyun__musteri { left: 0; width: min(43%, 40svh); }
@@ -268,6 +268,24 @@ main > .oyun > .wrap { z-index: 1; }
   .bilgi .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
   .bilgi .faq > .faq__item { padding: 16px 0; align-content: start; }
   .vitrin { min-height: 420px; }
+}
+
+/* tablet: yazı aydınlık duvara denk gelir, arkası gece rengiyle koyulaşır */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .kapi::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(75% 62% at 14% 26%, rgb(31 37 64 / .9) 45%, rgb(31 37 64 / 0)); }
+}
+/* dik tablet: kuyruk, yazının altında kalan yere göre küçülür; balon yazıya değmez (kuyruğun boyu eninin üçte biridir) */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1000px) {
+  .kapi .kuyruk { width: min(100%, calc((100svh - 855px) * 3)); }
+}
+/* alçak tablet penceresi: yazı solda, kuyruk ve balonu sağda */
+@media (min-width: 640px) and (max-width: 1023px) and (max-height: 999px) {
+  main > .kapi { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; min-height: max(600px, 100svh); }
+  .kapi .hero__text { width: calc(50% - 16px); padding-bottom: 14px; }
+  .kapi h1 { font-size: 32px; } .kapi__logo { width: min(100%, 320px); }
+  .kapi .hero__lead { font-size: 17px; }
+  .kapi .kuyruk { width: 50%; }
+  .kapi .kuyruk__balon { width: min(300px, 100%); left: clamp(0px, calc((var(--i) + .5) * 100% / var(--n) - 150px), max(0px, calc(100% - 300px))); }
 }
 
 /* ---------------------------------------------------------------- telefon */
@@ -333,7 +351,7 @@ main > .oyun > .wrap { z-index: 1; }
   .fislik { aspect-ratio: auto; padding: 24px 20px 120px; }
   .fis { position: relative; left: 0; top: 0; width: 100%; padding-inline: 18px; font-size: 14px; }
   .fislik__kasa { width: 128px; bottom: 16px; right: 20px; }
-  .kapanis__bas .dugme { width: 100%; }
+  .kapanis__dugmeler, .kapanis__dugmeler > * { width: 100%; }
   .vitrin { min-height: 300px; }
   .vitrin__ic > img { object-position: 30% 60%; }
   .vitrin__kisiler { inset-inline: -3%; } .vitrin__kisiler img { flex-basis: 36%; width: 36%; margin-inline: -4%; } .vitrin__kisiler img:nth-child(n+5) { display: none; }
@@ -341,13 +359,24 @@ main > .oyun > .wrap { z-index: 1; }
   .footer__legal { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 
+/* alçak dizüstü ekranı: ilk ekranın yazısı tezgâhın kenarına değmesin */
+@media (min-width: 1024px) and (max-height: 759px) {
+  main > .kapi { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; min-height: max(620px, 100svh); --hgap: 24px; }
+  .kapi .hero__text { padding-bottom: 14px; }
+  .kapi__logo { width: 280px; }
+  .kapi__tur { margin-top: 12px; }
+  .kapi .hero__lead { font-size: 17px; margin-top: 10px; }
+  .kapi .btn-row { margin-top: 18px; }
+  .kapi__durum { margin-top: 12px; }
+}
+
 /* yatık telefon: ekran alçak, sahneler içeriğine göre uzar */
 @media (max-height: 560px) and (min-width: 640px) {
-  main > .kapi { height: auto; min-height: 600px; }
-  .kapi .hero__text { width: 340px; }
+  main > .kapi { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; min-height: 600px; }
+  .kapi .hero__text { width: min(340px, calc(50% - 16px)); padding-bottom: 14px; }
   .kapi h1 { font-size: 30px; } .kapi__logo { width: 240px; }
   .kapi .kuyruk { width: 50%; }
-  .kapi .kuyruk__balon { width: 300px; left: clamp(0px, calc((var(--i) + .5) * 100% / var(--n) - 150px), calc(100% - 300px)); }
+  .kapi .kuyruk__balon { width: min(300px, 100%); left: clamp(0px, calc((var(--i) + .5) * 100% / var(--n) - 150px), max(0px, calc(100% - 300px))); }
   main > .oyun { height: 640px; min-height: 640px !important; }
   .oyun__musteri { width: 270px; bottom: calc(110px - var(--padb)); }
 }

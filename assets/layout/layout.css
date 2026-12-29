@@ -1,5 +1,5 @@
 /*
-  taste-skill layout.css - layout v4 (references/layout-v4.md): one section per screen, equal left and
+  layout.css - layout v4 (references/layout-v4.md): one section per screen, equal left and
   right edges, the ten hero types (heroes.json) and the display tokens a font pairing sets (fonts.json).
   Link it after system.css, ui/cards.css and backgrounds/backgrounds.css; load layout.js after system.js.
 
@@ -415,7 +415,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 /* 7. hero--film: a cinema frame. The film's poster fills one rounded frame on the container's lines,
       the whole first screen less 16px (1280 x 804 at 1440x900); the headline, the line and the
       buttons stand in a solid box of the page's inverse ground at the frame's lower left, the play
-      control and its label (a solid pill) at its right foot (x.ai's film card). Nothing is laid
+      control and its label (a solid pill) at its right foot. Nothing is laid
       over the film to make words readable: no scrim or gradient (PH-31). */
 .hero--film { padding-block: var(--s-4); }
 .hero--film .hero__media { flex: 1 1 auto; min-height: 520px; background: #000; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
@@ -463,7 +463,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 @media (max-width: 639px) { .hero--statement .hero__facts { display: none; } }
 
 /* 9. hero--triptych: the headline on span-3, a collage of three to five pieces on span-6 start-4
-      that changes set every 2.8 s, one large button on span-3 at the right line (Figma's hero).
+      that changes set every 2.8 s, one large button on span-3 at the right line.
       Every set has one piece (a photograph or a piece with a quiet corner) that ends at 96% of the
       collage's width and height, so the pause disc sits on that piece's corner, never in empty ground;
       no piece covers a line of another piece's text */
@@ -501,7 +501,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 }
 
 /* 10. hero--centred: news pill, centred headline and two buttons, one product window rising out of
-       a lit frame that takes the rest of the screen and fades at the hero's foot (x.ai's hero). The
+       a lit frame that takes the rest of the screen and fades at the hero's foot. The
        window's story (the question, the work, the answer, its actions) sits in its top 260px, so it
        stands whole above the fade, which starts at 82% of the frame */
 .hero--centred .hero__c { display: grid; justify-items: center; text-align: center; gap: var(--s-4); max-width: 880px; margin-inline: auto; }
